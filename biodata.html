@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biodata Siswa</title>
+  <meta name="description" content="Template biodata siswa yang rapi, modern, dan siap cetak." />
+  <style>
+    :root{
+      --bg:#f7fafc;        /* latar */
+      --card:#ffffff;      /* kartu */
+      --text:#1f2937;      /* teks utama */
+      --muted:#6b7280;     /* teks sekunder */
+      --primary:#2563eb;   /* biru */
+      --accent:#22c55e;    /* hijau */
+      --ring:rgba(37,99,235,.15);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.6 "Inter",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial}
+    img{max-width:100%;display:block}
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .container{max-width:980px;margin:auto;padding:24px}
+    .header{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;margin-bottom:24px}
+    .avatar{
+      width:140px;height:140px;border-radius:24px;overflow:hidden;border:3px solid var(--ring);background:#e5e7eb;display:grid;place-items:center
+    }
+    .avatar span{font-size:42px;opacity:.6}
+
+    .title{display:flex;flex-direction:column;gap:6px}
+    .title h1{margin:0;font-size:28px;line-height:1.2}
+    .title p{margin:0;color:var(--muted)}
+
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .btn{border:0;background:var(--primary);color:#fff;padding:10px 14px;border-radius:12px;cursor:pointer;box-shadow:0 6px 20px -6px var(--ring);font-weight:600}
+    .btn.secondary{background:#1118270d;color:var(--text)}
+    .badge{display:inline-flex;align-items:center;gap:6px;border:1px dashed #d1d5db;padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+
+    .card{background:var(--card);border-radius:18px;padding:18px 18px;border:1px solid #e5e7eb;box-shadow:0 6px 20px -12px var(--ring)}
+    .card h2{margin:0 0 10px 0;font-size:18px}
+    .row{display:grid;grid-template-columns:180px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #e5e7eb}
+    .row:last-child{border-bottom:0}
+    .label{color:var(--muted)}
+
+    .list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+    .tag{display:inline-block;border:1px solid #e5e7eb;border-radius:999px;padding:6px 10px;margin:4px 6px 0 0;font-size:13px}
+
+    .progress{height:10px;background:#eef2ff;border-radius:999px;overflow:hidden}
+    .progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--accent))}
+
+    .footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}
+
+    /* Responsif */
+    @media (max-width:760px){
+      .grid{grid-template-columns:1fr}
+      .header{grid-template-columns:1fr;justify-items:center;text-align:center}
+      .title{align-items:center}
+      .row{grid-template-columns:1fr}
+    }
+
+    /* Cetak */
+    @media print{
+      :root{--bg:#fff}
+      .btn,.toolbar{display:none !important}
+      .container{max-width:800px}
+      .card{page-break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="avatar" aria-label="Foto Profil">
+        <!-- Ganti src di bawah ini dengan foto asli (rasio 1:1 ideal) -->
+        <!-- <img src="foto-anda.jpg" alt="Foto Siswa" /> -->
+        <span>📷</span>
+      </div>
+      <div class="title">
+        <h1 id="namaLengkap">fika</h1>
+        <p>
+          <span class="badge">👩‍🎓 Kelas <strong id="kelas">XI rpl 2</strong></span>
+          <span class="badge">🏫 <strong id="sekolah">SMkn 6 jember</strong></span>
+        </p>
+        <div class="toolbar">
+          <button class="btn" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button class="btn secondary" id="toggleTema" type="button">Tema Terang/Gelap</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- KOLUMEN KIRI -->
+      <section class="card">
+        <h2>📌 Data Pribadi</h2>
+        <div class="row"><div class="label">Nama</div><div contenteditable id="nama">fika</div></div>
+        <div class="row"><div class="label">NISN</div><div contenteditable id="nisn">0097050249</div></div>
+        <div class="row"><div class="label">jember, 16 juni 2009</div>
+          <div>
+            <span contenteditable id="ttlTempat">jember</span>,
+            <time id="ttlTanggal" datetime="2010-05-14">17 juni 2009</time>
+            (<span id="usia">—</span> tahun)
+          </div>
+        </div>
+        <div class="row"><div class="label">Alamat</div><div contenteditable id="alamat">Jl. jatian pondok dalem</div></div>
+        <div class="row"><div class="label">Agama</div><div contenteditable>Islam</div></div>
+        <div class="row"><div class="label">Gol. Darah</div><div contenteditable>O</div></div>
+        <div class="row"><div class="label">Hobi</div><div>
+          <span class="tag" contenteditable>Membaca</span>
+          <span class="tag" contenteditable>Basket</span>
+          <span class="tag" contenteditable>Menggambar</span>
+        </div></div>
+      </section>
+
+      <!-- KOLUMEN KANAN -->
+      <aside class="card">
+        <h2>☎️ Kontak</h2>
+        <ul class="list">
+          <li>📧 Email: <a href="mailto:siswa@email.com" contenteditable id="email">siswa@email.com</a></li>
+          <li>📱 HP/WA: <span contenteditable id="telepon">0812-3456-7890</span></li>
+          <li>🧑‍💼 Wali: <span contenteditable id="wali">Nama Orang Tua/Wali</span></li>
+        </ul>
+        <h2 style="margin-top:14px">🌐 Media Sosial</h2>
+        <ul class="list">
+          <li>Instagram: <a href="#" contenteditable id="ig">@username</a></li>
+          <li>LinkedIn: <a href="#" contenteditable id="linkedin">linkedin.com/in/username</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:22px">
+      <h2>🎓 Pendidikan</h2>
+      <div class="row"><div class="label">2023 – Sekarang</div><div><strong contenteditable>SMA Contoh Negeri 1</strong> – Kelas XI IPA</div></div>
+      <div class="row"><div class="label">2020 – 2023</div><div><strong contenteditable>SMP Contoh 5</strong> – Lulus dengan Peringkat 10 Besar</div></div>
+    </section>
+
+    <section class="card" style="margin-top:22px">
+      <h2>⭐ Keterampilan</h2>
+      <div class="row"><div class="label">Bahasa Inggris</div><div class="progress" aria-label="Bahasa Inggris"><span style="width:80%"></span></div></div>
+      <div class="row"><div class="label">Matematika</div><div class="progress"><span style="width:75%"></span></div></div>
+      <div class="row"><div class="label">Desain Grafis</div><div class="progress"><span style="width:65%"></span></div></div>
+    </section>
+
+    <section class="card" style="margin-top:22px">
+      <h2>🏅 Prestasi</h2>
+      <ul class="list">
+        <li contenteditable>Juara 2 Lomba Poster Tingkat Kota (2024)</li>
+        <li contenteditable>Finalis Olimpiade Sains (2023)</li>
+      </ul>
+    </section>
+
+    <section class="card" style="margin-top:22px">
+      <h2>🧪 Proyek / Portofolio</h2>
+      <div class="row"><div class="label">Aplikasi Kalkulator</div><div contenteditable>Membuat kalkulator sederhana dengan HTML, CSS, dan JavaScript.</div></div>
+      <div class="row"><div class="label">Majalah Dinding</div><div contenteditable>Ketua tim desain mading sekolah edisi Hari Kemerdekaan.</div></div>
+    </section>
+
+    <section class="card" style="margin-top:22px">
+      <h2>✍️ Tanda Tangan</h2>
+      <div class="row"><div class="label">Siswa</div><div style="height:80px;border:1px dashed #e5e7eb;border-radius:12px"></div></div>
+      <div class="row"><div class="label">Orang Tua/Wali</div><div style="height:80px;border:1px dashed #e5e7eb;border-radius:12px"></div></div>
+    </section>
+
+    <p class="footer">Template ini dapat diedit langsung (kolom bertanda <em>contenteditable</em>). Simpan sebagai PDF melalui tombol "Cetak".</p>
+  </div>
+
+  <script>
+    // Hitung usia dari tanggal lahir
+    (function() {
+      const el = document.getElementById('ttlTanggal');
+      const usiaEl = document.getElementById('usia');
+      try{
+        const dob = new Date(el.getAttribute('datetime'));
+        if(!isNaN(dob)){
+          const today = new Date();
+          let age = today.getFullYear() - dob.getFullYear();
+          const m = today.getMonth() - dob.getMonth();
+          if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+          usiaEl.textContent = age;
+        }
+      }catch(e){ usiaEl.textContent = '-'; }
+    })();
+
+    // Toggle tema terang/gelap sederhana
+    (function(){
+      const btn = document.getElementById('toggleTema');
+      let dark = false;
+      btn.addEventListener('click',()=>{
+        dark = !dark;
+        document.body.style.setProperty('--bg', dark ? '#0b1220' : '#f7fafc');
+        document.body.style.setProperty('--card', dark ? '#0f172a' : '#ffffff');
+        document.body.style.setProperty('--text', dark ? '#e5e7eb' : '#1f2937');
+        document.body.style.setProperty('--muted', dark ? '#94a3b8' : '#6b7280');
+        document.body.style.setProperty('--ring', dark ? 'rgba(59,130,246,.25)' : 'rgba(37,99,235,.15)');
+        document.body.style.background = getComputedStyle(document.body).getPropertyValue('--bg');
+      });
+    })();
+  </script>
+</body>
+</html>
